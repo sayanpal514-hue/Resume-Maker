@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Resume Maker</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- html2pdf library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Editor Panel -->
+        <aside class="editor-panel hide-on-print">
+            <header class="editor-header">
+                <h1>Resume Maker</h1>
+                <p>Build your professional resume in real-time</p>
+            </header>
+
+            <form id="resume-form" onsubmit="event.preventDefault();">
+                <!-- Personal Info Section -->
+                <section class="form-section">
+                    <h2>Personal Information</h2>
+                    <div class="input-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="John Doe" value="John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label for="jobTitle">Job Title</label>
+                        <input type="text" id="jobTitle" placeholder="Software Engineer" value="Software Engineer">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="john@example.com" value="john@example.com">
+                        </div>
+                        <div class="input-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" placeholder="+1 234 567 890" value="+1 234 567 890">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="New York, USA" value="New York, NY">
+                    </div>
+                    <div class="input-group">
+                        <label for="website">LinkedIn / Website</label>
+                        <input type="text" id="website" placeholder="linkedin.com/in/johndoe" value="linkedin.com/in/johndoe">
+                    </div>
+                </section>
+
+                <!-- Professional Summary Section -->
+                <section class="form-section">
+                    <h2>Professional Summary</h2>
+                    <div class="input-group">
+                        <label for="summary">Summary</label>
+                        <textarea id="summary" rows="4" placeholder="Detail your most relevant professional experience...">Dedicated software engineer with 5+ years of experience in developing scalable web applications. Passionate about writing clean code and improving user experiences through modern architectures.</textarea>
+                    </div>
+                </section>
+
+                <!-- Experience Section -->
+                <section class="form-section">
+                    <div class="section-header">
+                        <h2>Experience</h2>
+                        <button type="button" class="btn-icon" id="add-experience" title="Add Experience">+</button>
+                    </div>
+                    <div id="experience-container">
+                        <!-- Experience Item Template will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Education Section -->
+                <section class="form-section">
+                    <div class="section-header">
+                        <h2>Education</h2>
+                        <button type="button" class="btn-icon" id="add-education" title="Add Education">+</button>
+                    </div>
+                    <div id="education-container">
+                        <!-- Education Item Template will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Skills Section -->
+                <section class="form-section">
+                    <h2>Skills</h2>
+                    <div class="input-group">
+                        <label for="skills">Key Skills (comma separated)</label>
+                        <input type="text" id="skills" placeholder="JavaScript, React, Node.js" value="JavaScript, HTML, CSS, React, Node.js, Python, SQL">
+                    </div>
+                </section>
+            </form>
+
+            <div class="editor-footer">
+                <button id="download-btn" class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </aside>
+
+        <!-- Preview Panel -->
+        <main class="preview-panel">
+            <div class="resume-wrapper" id="resume-preview">
+                <!-- Resume content generated via JS -->
+                <header class="resume-header">
+                    <h1 id="preview-name">John Doe</h1>
+                    <h2 id="preview-title">Software Engineer</h2>
+                    <div class="contact-info">
+                        <span id="preview-email">john@example.com</span>
+                        <span class="separator">&bull;</span>
+                        <span id="preview-phone">+1 234 567 890</span>
+                        <span class="separator">&bull;</span>
+                        <span id="preview-location">New York, NY</span>
+                        <span class="separator">&bull;</span>
+                        <span id="preview-website">linkedin.com/in/johndoe</span>
+                    </div>
+                </header>
+
+                <div class="resume-body">
+                    <section class="resume-section">
+                        <h3 class="section-title">Summary</h3>
+                        <p id="preview-summary">Dedicated software engineer with 5+ years of experience in developing scalable web applications. Passionate about writing clean code and improving user experiences through modern architectures.</p>
+                    </section>
+
+                    <section class="resume-section">
+                        <h3 class="section-title">Experience</h3>
+                        <div id="preview-experience">
+                            <!-- Injected Experiences -->
+                        </div>
+                    </section>
+
+                    <section class="resume-section">
+                        <h3 class="section-title">Education</h3>
+                        <div id="preview-education">
+                            <!-- Injected Education -->
+                        </div>
+                    </section>
+
+                    <section class="resume-section">
+                        <h3 class="section-title">Skills</h3>
+                        <div class="skills-list" id="preview-skills">
+                            <!-- Injected Skills -->
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">React</span>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
